@@ -17,8 +17,11 @@ on v14.3.7, frontend rendering not fully tested.*
 - `listAction()` restricts the gallery repository to `settings.storage_pid_images` when set, then
   `findAll()`.
 - Loads Owl Carousel CSS/JS (and optional Fancybox / thumbs / bundled jQuery when enabled) through
-  `PageRenderer`, then injects an inline init script with the resolved options.
-- `Templates/Owl/List.html` loops the galleries into the carousel markup.
+  `PageRenderer`, then injects an inline init script. Options are resolved with the same FlexForm →
+  TypoScript fallbacks as before, then emitted via `json_encode()` (XSS-safe). Height/width are
+  sanitised to positive integers before the template uses them in `style` / `f:image`.
+- `Templates/Owl/List.html` loops the galleries into the carousel markup (`sliderHeight` /
+  `imageWidth` from the controller).
 
 ## Settings paths
 
