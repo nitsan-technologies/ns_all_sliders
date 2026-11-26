@@ -4,6 +4,7 @@ namespace Nsallsliders\NsAllSliders\Controller;
 
 use Nsallsliders\NsAllSliders\Domain\Repository\GalleryRepository;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -58,7 +59,11 @@ class OwlController extends ActionController
 
         $owlCarouselPath = 'EXT:ns_all_sliders/Resources/Public/slider/owl.carousel/';
 
-        $checkURL = GeneralUtility::getIndpEnv('TYPO3_SSL') ? 'https://' : 'http://';
+        $normalizedParams = $this->request->getAttribute('normalizedParams');
+        $isHttps = $normalizedParams instanceof NormalizedParams
+            ? $normalizedParams->isHttps()
+            : ($this->request->getUri()->getScheme() === 'https');
+        $checkURL = $isHttps ? 'https://' : 'http://';
         $cssFiles = [
             'CSS1' => $checkURL . 'fonts.googleapis.com/css?family=Open+Sans:400italic,400,300,600,700',
             'CSS3' => 'assets/css/custom.css',
