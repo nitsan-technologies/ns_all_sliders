@@ -1,5 +1,19 @@
 # ns_all_sliders — Session state
 
+## 2026-11-25 — Security: safe Owl JS options + height/width sanitise
+
+- `OwlController::listAction()` builds Owl options as a typed PHP array (same FlexForm/TS fallbacks,
+  including quirks like `mergeFit`→`Conmerge` and `dotsSpeed` emptiness→bool) and emits them with
+  `json_encode(JSON_HEX_*)` instead of string-concatenated inline JS (stored XSS fix).
+- Storage PID cast to `(int)`; template uses controller-sanitised `sliderHeight` / `imageWidth`.
+- F-03: `jquery.min.js` bumped 3.3.1 → 3.7.1; removed unused `jquery-1.9.1.min.js`
+  (demo changelog.html src updated).
+- Live verified on DDEV Camino (`/camino/all-sliders-security-test`, page 16, gallery folder 15,
+  CEs 64–68): defaults/custom/lightbox/thumbs markup+JSON OK; XSS probe escaped (`\u0027` etc., no
+  `alert`); BE edit #65 Plugin tab shows premium strip + FlexForm (height 320, margin 10). Note:
+  on this multi-extension site `ns_comments` reloads jQuery after Owl, so Owl only auto-inits after
+  re-attaching the plugin — not caused by the security patch.
+
 ## 2026-10-16 — ns_license integration + premium strip + agent context
 
 - Branch `feature/ns-license-premium-strip` from `master` (aa48a26).

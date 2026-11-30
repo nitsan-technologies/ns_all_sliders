@@ -76,15 +76,15 @@
 		}
 	</f:asset.css>
 
-	<f:if condition="{settings.height}">
+	<f:if condition="{sliderHeight}">
 		<f:then>
-			<f:variable name="styleHeight" value="height: {settings.height}px !important;" />
-			<f:variable name="height" value="{settings.height}c" />
+			<f:variable name="styleHeight" value="height: {sliderHeight}px !important;" />
+			<f:variable name="height" value="{sliderHeight}c" />
 		</f:then>
 	</f:if>
-	<f:if condition="{settings.imageWidth}">
+	<f:if condition="{imageWidth}">
 		<f:then>
-			<f:variable name="width" value="{settings.imageWidth}c" />
+			<f:variable name="width" value="{imageWidth}c" />
 		</f:then>
 	</f:if>
 	<div id="demo">
